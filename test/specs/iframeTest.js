@@ -5,7 +5,7 @@ import FramesPage from '../pageObjects/FramesPage.js';
 import IFramePage from '../pageObjects/IFramePage.js';
 
 const url = 'https://the-internet.herokuapp.com/';
-const defaultText = 'Your content goes here.';
+const defaultText = 'Text content goes here.';
 
 describe('IFrame', function () {
     beforeEach(async function () {

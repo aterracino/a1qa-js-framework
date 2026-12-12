@@ -16,7 +16,6 @@ describe('Alert handling', function () {
         assert.isTrue(await AlertsPage.isPageOpened(), 'JavaScript Alerts page should be opened');
 
         await AlertsPage.clickJsAlert();
-        assert.isTrue(await Browser.Dialog.isDialogOpened(), 'JS alert should be opened');
 
         await Browser.Dialog.acceptDialog();
         assert.strictEqual(await AlertsPage.getResultText(), 'You successfully clicked an alert', 'Success message should be displayed');

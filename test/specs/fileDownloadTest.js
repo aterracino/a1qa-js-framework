@@ -6,7 +6,7 @@ import MainPage from '../pageObjects/MainPage.js';
 import DownloadPage from '../pageObjects/DownloadPage.js';
 
 const url = 'https://the-internet.herokuapp.com/';
-const fileName = 'Test.txt';
+const fileName = 'textfile.txt';
 
 describe('File Download', function () {
     beforeEach(async function () {
