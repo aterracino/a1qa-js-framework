@@ -13,7 +13,11 @@ export const mainConfig = {
     waitforTimeout: 0,
     connectionRetryTimeout: 120000,
     connectionRetryCount: 3,
-    reporters: ['spec'],
+    reporters: ['spec', ['allure', {
+        outputDir: 'allure-results',
+        useCucumberStepReporter: true,
+        disableWebdriverStepsReporting: true,
+    }]],
 
     onPrepare: function () {
         fs.ensureDir(downloadDir);
@@ -23,8 +27,8 @@ export const mainConfig = {
         fs.emptyDir(downloadDir);
     },
 
-    afterScenario: async function (test, context, { error, result, duration, passed, retries }) {
-        if (!passed) {
+    afterScenario: async function (world, result, context) {
+        if (!result.passed) {
             await browser.takeScreenshot();
         }
     },
