@@ -11,6 +11,7 @@ export const config = {
             {
                 browserName: "chrome",
                 "goog:chromeOptions": {
+                    args: ['--window-position=1920,0', '--start-maximized'],
                     prefs: {
                         "download.default_directory": downloadDir
                     }
